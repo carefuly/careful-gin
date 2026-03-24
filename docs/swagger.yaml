@@ -1,0 +1,137 @@
+basePath: /api
+definitions:
+  index.TestRequest:
+    properties:
+      age:
+        default: 18
+        description: 年龄
+        type: integer
+      password:
+        description: 密码
+        type: string
+      remark:
+        description: 备注
+        type: string
+      sort:
+        default: 1
+        description: 排序
+        type: integer
+      username:
+        description: 用户名
+        type: string
+    type: object
+  response.Response:
+    properties:
+      code:
+        description: HTTP状态码
+        type: integer
+      data:
+        description: 数据
+      msg:
+        description: 提示信息
+      request_id:
+        description: 请求ID
+        type: string
+      status:
+        description: '响应状态: success|error'
+        type: string
+      timestamp:
+        description: 时间戳
+        type: string
+    type: object
+externalDocs:
+  description: 开源代码库
+  url: https://github.com/carefuly/careful-gin
+host: localhost:8080
+info:
+  contact:
+    email: 2224693191@qq.com
+    name: CJiaの用心 - 技术支持
+    url: http://www.swagger.io/support
+  description: |-
+    CarefulGin 为Go开发设计的高性能Web框架，让开发更简单，让性能更卓越。
+    功能模块包括: Go框架,高性能框架,Web框架,Gin框架,Go开发,后端开发,微服务,API开发,Golang,Go语言框架,RESTFul API,高并发,轻量级框架。
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms
+  title: CarefulGin 高性能Go Web框架(基于ThinkGin)
+  version: 1.0.0
+paths:
+  /v1/home/hello:
+    get:
+      consumes:
+      - application/json
+      description: HelloWord
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: HelloWord
+      tags:
+      - Index/Home
+  /v1/home/test:
+    post:
+      consumes:
+      - application/json
+      description: 测试
+      parameters:
+      - default: true
+        description: 状态
+        in: query
+        name: status
+        type: boolean
+      - default: 1
+        description: 等级
+        in: query
+        name: level
+        required: true
+        type: integer
+      - description: 姓名
+        in: query
+        name: name
+        type: string
+      - description: 邮箱
+        in: query
+        name: email
+        type: string
+      - description: 手机号
+        in: query
+        name: mobile
+        type: string
+      - description: 请求
+        in: body
+        name: TestRequest
+        required: true
+        schema:
+          $ref: '#/definitions/index.TestRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 测试
+      tags:
+      - Index/Home
+schemes:
+- http
+securityDefinitions:
+  BearerAuth:
+    description: 'JWT认证令牌，格式: "Bearer {token}"'
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

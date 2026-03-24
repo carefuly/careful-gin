@@ -1,0 +1,26 @@
+/**
+ * Description：
+ * FileName：string.go
+ * Author：CJiaの用心
+ * Create：2026/3/23 22:50:43
+ * Remark：
+ */
+
+package _string
+
+import "strings"
+
+// ContainsAnySubstring 判断是否包含特定子串
+func ContainsAnySubstring(s string, subs ...string) bool {
+	for _, substr := range subs {
+		if strings.Contains(s, substr) {
+			return true
+		}
+	}
+	return false
+}
+
+// CleanInputString 清理输入中的特殊字符
+func CleanInputString(input string) string {
+	return strings.TrimSpace(strings.NewReplacer("\n", "", "\r", "").Replace(input))
+}
